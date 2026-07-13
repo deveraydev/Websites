@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sana Özel...</title>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        /* Genel Ayarlar ve Romantik Arka Plan */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            text-align: center;
+            color: #333;
+        }
+
+        /* Ekran Kapsayıcıları */
+        .screen {
+            display: none;
+            background: rgba(255, 255, 255, 0.85);
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 400px;
+            width: 90%;
+            backdrop-filter: blur(5px);
+            animation: fadeIn 1s ease-in-out;
+            margin: 20px auto;
+        }
+
+        /* 3. Ekran Galeri İçin Genişletildi */
+        #screen3 {
+            max-width: 900px;
+            width: 95%;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        /* Başlık ve Metinler */
+        h1, h2 {
+            color: #d81b60;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        p {
+            font-size: 16px;
+            margin-bottom: 20px;
+            color: #555;
+        }
+
+        /* Form ve Buton Elemanları */
+        .date-selectors {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        select {
+            padding: 10px;
+            border-radius: 10px;
+            border: 2px solid #ff9a9e;
+            font-size: 16px;
+            outline: none;
+            color: #d81b60;
+            background: white;
+            cursor: pointer;
+        }
+
+        button {
+            background-color: #d81b60;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+            margin: 5px;
+            box-shadow: 0 4px 15px rgba(216, 27, 96, 0.3);
+        }
+
+        button:hover {
+            background-color: #ad144d;
+            transform: scale(1.05);
+        }
+
+        /* Hata Mesajı */
+        #error-msg {
+            color: #d32f2f;
+            font-size: 14px;
+            margin-top: 15px;
+            display: none;
+        }
+
+        /* --- POLAROID GALERİ STİLLERİ --- */
+        .polaroid-gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 30px;
+            padding: 10px;
+        }
+
+        .polaroid {
+            background: white;
+            padding: 15px 15px 25px 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+            border-radius: 2px;
+            width: 220px;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        /* Fotoğrafların doğal dağınıklığı için hafif eğimler */
+        .polaroid:nth-child(3n+1) { transform: rotate(-4deg); }
+        .polaroid:nth-child(3n+2) { transform: rotate(3deg); transform: translateY(-5px); }
+        .polaroid:nth-child(3n+3) { transform: rotate(-2deg); }
+
+        /* Üzerine gelindiğinde büyüme efekti */
+        .polaroid:hover {
+            transform: rotate(0deg) scale(1.1);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+            z-index: 10;
+        }
+
+        .polaroid img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border: 1px solid #f3f3f3;
+        }
+
+        .polaroid .caption {
+            font-family: 'Caveat', cursive;
+            font-size: 24px;
+            color: #444;
+            margin-top: 15px;
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        /* Ekran Geçiş Animasyonu */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" src="engel.mp3" loop autoplay></audio>
+
+    <div id="screen1" class="screen active">
+        <h2>Bizi biz yapan tarih nedir? ❤️</h2>
+        <p>Lütfen o özel günü seç...</p>
+        
+        <div class="date-selectors">
+            <select id="day">
+                <option value="0">Gün</option>
+            </select>
+            
+            <select id="month">
+                <option value="0">Ay</option>
+                <option value="1">Ocak</option>
+                <option value="2">Şubat</option>
+                <option value="3">Mart</option>
+                <option value="4">Nisan</option>
+                <option value="5">Mayıs</option>
+                <option value="6">Haziran</option>
+                <option value="7">Temmuz</option>
+                <option value="8">Ağustos</option>
+                <option value="9">Eylül</option>
+                <option value="10">Ekim</option>
+                <option value="11">Kasım</option>
+                <option value="12">Aralık</option>
+            </select>
+        </div>
+
+        <button onclick="checkDate()">Cevabı Onayla</button>
+        <div id="error-msg">Yanlış tarih sevgilim, lütfen tekrar düşün :)</div>
+    </div>
+
+    <div id="screen2" class="screen">
+        <h2>Bu tarih benim dönüm noktam oldu... ✨</h2>
+        <p>Peki ya senin için önemli bir tarih mi?</p>
+        <button onclick="nextScreen()">Evet</button>
+        <button onclick="rejectAnswer()" style="background-color: #777;">Hayır</button>
+    </div>
+
+    <div id="screen3" class="screen">
+        <h2>Seninle Her Anımız Çok Özel 📸</h2>
+        <p>Gözlerimi senden alamadığım o güzel günlerden birkaçı...</p>
+        
+        <div class="polaroid-gallery">
+            
+            <div class="polaroid">
+                <img src="1.jpg" alt="Anı 1">
+                <div class="caption">İlk Kahvemiz ☕</div>
+            </div>
+
+            <div class="polaroid">
+                <img src="2.jpg" alt="Anı 2">
+                <div class="caption">Gülüşün Ömre Bedel..</div>
+            </div>
+
+            <div class="polaroid">
+                <img src="3.jpg" alt="Anı 3">
+                <div class="caption">İyi ki Varsın ❤️</div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // Günleri select kutusuna otomatik ekleme (1-31)
+        const daySelect = document.getElementById('day');
+        for (let i = 1; i <= 31; i++) {
+            let option = document.createElement('option');
+            option.value = i;
+            option.text = i;
+            daySelect.appendChild(option);
+        }
+
+        // --- TARAYICI OTO-OYNATMA ENGELİNİ AŞMA SİHİRBAZI ---
+        // Sevgilin ekranda herhangi bir yere ilk tıkladığı an müzik duruyorsa otomatik başlayacak.
+        window.addEventListener('click', () => {
+            const music = document.getElementById('bgMusic');
+            if (music.paused) {
+                music.play().catch(err => console.log("Müzik otomatik başlatılamadı, etkileşim bekleniyor.", err));
+            }
+        }, { once: true }); // Bu tetikleyici sadece bir kez çalışır.
+
+        // 1. Ekrandan 2. Ekrana geçiş kontrolü (1 Mayıs Şifresi)
+        function checkDate() {
+            const selectedDay = document.getElementById('day').value;
+            const selectedMonth = document.getElementById('month').value;
+            const errorMsg = document.getElementById('error-msg');
+
+            if (selectedDay == "1" && selectedMonth == "5") {
+                errorMsg.style.display = "none";
+                document.getElementById('screen1').classList.remove('active');
+                document.getElementById('screen2').classList.add('active');
+            } else {
+                errorMsg.style.display = "block";
+            }
+        }
+
+        // 'Hayır' butonuna basıldığında olacaklar
+        function rejectAnswer() {
+            alert("Nasıl yani önemli değil mi? 🥺 Buradan ileri gitmene izin veremem, fikrini değiştirirsen 'Evet'e bas!");
+        }
+
+        // 'Evet' butonuna basıldığında 3. ekrana geçiş
+        function nextScreen() {
+            document.getElementById('screen2').classList.remove('active');
+            document.getElementById('screen3').classList.add('active');
+        }
+    </script>
+</body>
+                  </html>
+
